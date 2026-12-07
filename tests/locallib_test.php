@@ -95,8 +95,9 @@ final class locallib_test extends advanced_testcase {
         $generator = $this->getDataGenerator();
         $parent = $generator->create_category();
         $category = $generator->create_category(['parent' => $parent->id]);
+        $batchsize = 2;
         $courses = [];
-        for ($index = 0; $index < 101; $index++) {
+        for ($index = 0; $index <= $batchsize; $index++) {
             $courses[] = $generator->create_course(['category' => $category->id]);
         }
         $firstcourse = reset($courses);
@@ -125,7 +126,7 @@ final class locallib_test extends advanced_testcase {
             ], str_repeat('X', $filesize));
         }
 
-        $this->assertTrue(report_coursesize_crontask());
+        $this->assertTrue(report_coursesize_crontask($batchsize));
         $this->assertEquals(700, report_coursesize_getcachevalue(CONTEXT_COURSE, $firstcourse->id));
         $this->assertEquals(600, report_coursesize_getcachevalue(CONTEXT_COURSE, $firstcourse->id, true));
         $this->assertEquals(640, report_coursesize_getcachevalue(CONTEXT_COURSE, $firstcourse->id, false, true));
