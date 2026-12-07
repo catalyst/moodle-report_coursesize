@@ -27,9 +27,10 @@
 /**
  * Calculates and caches course and category sizes.
  *
+ * @param int $batchsize Number of courses per batch.
  * @return bool True on success, false on failure.
  */
-function report_coursesize_crontask() {
+function report_coursesize_crontask(int $batchsize = 100) {
     global $DB;
 
     set_time_limit(0);
@@ -113,7 +114,7 @@ function report_coursesize_crontask() {
     $componentsizecache = [];
     $lastcourseid = 0;
 
-    while ($batch = $DB->get_records_select('course', 'id > :lastid', ['lastid' => $lastcourseid], 'id ASC', 'id', 0, 100)) {
+    while ($batch = $DB->get_records_select('course', 'id > :lastid', ['lastid' => $lastcourseid], 'id ASC', 'id', 0, $batchsize)) {
         $maxcourseid = end($batch)->id;
         for ($branch = 1; $branch <= 3; $branch++) {
             $params['lastcourseid' . $branch] = $lastcourseid;
