@@ -7,7 +7,7 @@ This plugin provides approximate disk usage by Moodle courses.
 
 | Moodle version    | Branch             |
 | ----------------- | ------------------ |
-| Moodle 4.1 to 4.5 | `MOODLE_401_STABLE` |
+| Moodle 4.1 to 5.3 | `MOODLE_401_STABLE` |
 
 It should be possible to improve the report to address these issues - we'd greatly appreciate any patches to improve the plugin!
 
